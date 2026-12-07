@@ -165,12 +165,12 @@
           </button>
 
           <button onclick="toggleMobileDrawer(); openAccountPortal('login')" class="btn-cyber w-full p-3 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-between text-left">
-            <span class="font-hud text-xs font-bold text-sky-700 dark:text-sky-300">👤 Switch / Create Account</span>
+            <span class="font-hud text-xs font-bold text-sky-700 dark:text-cyan-300">👤 Switch / Create Account</span>
             <span class="text-xs text-cyan-400">→</span>
           </button>
 
           <button onclick="toggleMobileDrawer(); openSettingsModal()" class="btn-cyber w-full p-3 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-between text-left">
-            <span class="font-hud text-xs font-bold text-sky-700 dark:text-sky-300">⚙️ Settings & Permissions</span>
+            <span class="font-hud text-xs font-bold text-sky-700 dark:text-cyan-300">⚙️ Settings & Permissions</span>
             <span class="text-xs text-cyan-400">→</span>
           </button>
 
@@ -206,14 +206,6 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-hud text-sm font-black text-slate-900 dark:text-white">GLOW-UP & POWER SYSTEM</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-[10px] font-bold text-emerald-400">LIVE SYNC</span>
-          </div>
-          <p class="text-[11px] font-mono text-cyan-500 dark:text-cyan-400">SHADOW MONARCH HUD • BASELINE 1.2 → 90+</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
         <button onclick="triggerPwaInstall()" title="Install App on Device" class="btn-cyber h-9 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 font-hud text-[11px] font-black text-cyan-700 dark:text-cyan-300">
           📲 Install App
         </button>
@@ -486,8 +478,1415 @@
             <input id="vault-after-input" type="file" accept="image/*" class="hidden" onchange="handleVaultUpload(event, 'after')" />
           </div>
         </div>
+
+        <!-- Comparison Viewer -->
+        <div class="relative w-full max-w-xl mx-auto h-72 sm:h-80 rounded-2xl overflow-hidden border border-cyan-500/35 bg-slate-950 select-none">
+          <img id="vault-after-img" src="https://placehold.co/600x400/090f20/22d3ee?text=CURRENT+ASCENSION+PHOTO" onerror="this.src='https://placehold.co/600x400/090f20/22d3ee?text=CURRENT+PHOTO'" alt="After" class="absolute inset-0 w-full h-full object-cover" />
+          <div id="vault-before-clip" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+            <img id="vault-before-img" src="https://placehold.co/600x400/1e1b4b/a78bfa?text=DAY+1+BASELINE+PHOTO" onerror="this.src='https://placehold.co/600x400/1e1b4b/a78bfa?text=DAY+1+PHOTO'" alt="Before" class="w-full h-full object-cover" />
+          </div>
+          <div id="vault-divider" class="absolute top-0 bottom-0 w-0.5 bg-cyan-400 shadow-[0_0_12px_#22d3ee]" style="left: 50%;"></div>
+          <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-slate-950/80 font-hud text-[9px] text-violet-300">DAY 1</span>
+          <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-slate-950/80 font-hud text-[9px] text-cyan-300">CURRENT</span>
+        </div>
+
+        <div class="max-w-xl mx-auto">
+          <input type="range" min="0" max="100" value="50" oninput="updateVaultSlider(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         TAB 5: PERSONAL AI COACH ASSISTANT (CHAT + VOICE + TTS)
+         ============================================================ -->
+    <div id="view-coach" class="tab-view hidden">
+      <section class="hud-glass rounded-3xl p-3.5 sm:p-5 flex flex-col h-[72dvh] sm:h-[68vh]">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-cyan-500/20">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-base shadow">
+              🤖
+            </div>
+            <div>
+              <h3 class="font-hud text-xs sm:text-sm font-black text-slate-900 dark:text-white">SYSTEM AI MENTOR & COACH</h3>
+              <p class="text-[10px] font-mono text-emerald-500">● Online • Knows your stats, face scan & goals</p>
+            </div>
+          </div>
+          <button onclick="clearCoachChat()" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">
+            Clear Chat
+          </button>
+        </div>
+
+        <!-- Messages Feed -->
+        <div id="coach-messages" class="flex-1 overflow-y-auto py-3 space-y-3 pr-1"></div>
+
+        <!-- Quick Prompts -->
+        <div class="flex gap-1.5 overflow-x-auto pb-2 no-scrollbar">
+          <button onclick="sendQuickCoachPrompt('Meri jaw sharp aur face shape improve karne ka exact routine batao')" class="shrink-0 px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[11px] font-bold text-cyan-700 dark:text-cyan-300">
+            ✨ Jawline & Face Shape
+          </button>
+          <button onclick="sendQuickCoachPrompt('Meri age aur weight ke mutabiq aaj ka workout aur diet plan do')" class="shrink-0 px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-[11px] font-bold text-violet-700 dark:text-violet-300">
+            💪 Exact Workout & Diet
+          </button>
+          <button onclick="sendQuickCoachPrompt('Mujhe high-income skill aur paisa kamane ka step-by-step roadmap do')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            💰 Money & Skill Plan
+          </button>
+        </div>
+
+        <!-- Input Bar -->
+        <form onsubmit="handleCoachSubmit(event)" class="flex items-center gap-1.5 pt-2 border-t border-slate-200 dark:border-cyan-500/20">
+          <button type="button" onclick="startVoiceInput()" title="Speak to AI Coach" class="btn-cyber h-10 w-10 rounded-xl bg-violet-500/20 border border-violet-400/40 flex items-center justify-center text-sm shrink-0">
+            🎙️
+          </button>
+          <input id="coach-input" type="text" placeholder="Ask anything in Roman Urdu or English..." class="flex-1 h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs sm:text-sm" />
+          <button type="submit" id="coach-send-btn" class="btn-cyber h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-hud text-xs font-black shrink-0">
+            SEND
+          </button>
+        </form>
       </section>
     </div>
   </main>
+
+  <!-- ============================================================
+       MOBILE-ONLY BOTTOM NAVIGATION DOCK (VISIBLE ONLY BELOW 768px)
+       ============================================================ -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 hud-glass border-t border-cyan-500/30 px-2 pt-1.5 safe-pb">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="switchMainTab('hud')" id="mtab-hud" class="mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-cyan-400 bg-cyan-500/15">
+        <span class="text-base leading-none">⚡</span>
+        <span class="font-hud text-[9px] font-black mt-1">HUD</span>
+      </button>
+      <button onclick="switchMainTab('facescan')" id="mtab-facescan" class="mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-slate-400">
+        <span class="text-base leading-none">🧬</span>
+        <span class="font-hud text-[9px] font-black mt-1">SCAN</span>
+      </button>
+      <button onclick="switchMainTab('academy')" id="mtab-academy" class="mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-slate-400">
+        <span class="text-base leading-none">👑</span>
+        <span class="font-hud text-[9px] font-black mt-1">LOOKMAX</span>
+      </button>
+      <button onclick="switchMainTab('vault')" id="mtab-vault" class="mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-slate-400">
+        <span class="text-base leading-none">📸</span>
+        <span class="font-hud text-[9px] font-black mt-1">VAULT</span>
+      </button>
+      <button onclick="switchMainTab('coach')" id="mtab-coach" class="mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-slate-400">
+        <span class="text-base leading-none">🤖</span>
+        <span class="font-hud text-[9px] font-black mt-1">COACH</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MODAL 1: PLAYER ACCOUNT PORTAL (REGISTER / LOGIN / SAVED)
+       ============================================================ -->
+  <div id="account-portal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-[#090f20] border-t sm:border border-slate-200 dark:border-cyan-500/35 rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto safe-pb">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-hud text-[10px] font-bold tracking-widest text-cyan-400 uppercase">[CLOUD PLAYER GATEWAY]</span>
+          <h3 class="font-hud text-base font-black text-slate-900 dark:text-white">PLAYER ACCOUNT & AWAKENING</h3>
+        </div>
+        <button onclick="closeAccountPortal()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <!-- Mode Switch -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-950">
+        <button id="portal-tab-register" onclick="switchPortalMode('register')" class="py-2 rounded-xl font-hud text-xs font-black bg-gradient-to-r from-cyan-500 to-violet-600 text-white">
+          ⚡ NEW AWAKENING
+        </button>
+        <button id="portal-tab-login" onclick="switchPortalMode('login')" class="py-2 rounded-xl font-hud text-xs font-black text-slate-500">
+          🔑 LOGIN / SYNC
+        </button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <form id="portal-register-form" onsubmit="handleRegisterAccount(event)" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Player Name *</label>
+            <input id="reg-name" type="text" required placeholder="e.g., Ali Khan" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Starting Rating (0.1–99) *</label>
+            <input id="reg-baseline" type="number" step="0.1" min="0.1" max="99.9" value="1.2" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Email (Mobile + Laptop Sync) *</label>
+            <input id="reg-email" type="email" required placeholder="you@email.com" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Password *</label>
+            <input id="reg-password" type="password" required minlength="4" placeholder="••••••" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Age *</label>
+            <input id="reg-age" type="number" min="12" max="80" value="18" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Height (cm) *</label>
+            <input id="reg-height" type="number" min="120" max="230" value="175" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Weight (kg) *</label>
+            <input id="reg-weight" type="number" min="30" max="200" value="65" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">2027 Primary Goal *</label>
+            <select id="reg-goal" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs">
+              <option value="Complete 90+ Glow-Up, Power & Money">Complete 90+ Glow-Up, Power & Money</option>
+              <option value="Sharp Jawline & Lookmaxing">Sharp Jawline & Lookmaxing</option>
+              <option value="Aesthetic Muscle & Strength">Aesthetic Muscle & Strength</option>
+              <option value="High-Income Skill & Wealth">High-Income Skill & Wealth</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Current Income Stage *</label>
+            <select id="reg-income" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs">
+              <option value="Student / Starting From Zero">Student / Starting From Zero</option>
+              <option value="Learning High-Income Skill">Learning High-Income Skill</option>
+              <option value="Freelancing / Side Hustle">Freelancing / Side Hustle</option>
+              <option value="Full-Time / Scaling Business">Full-Time / Scaling Business</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Language *</label>
+            <select id="reg-lang" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs font-bold">
+              <option value="roman">Roman Urdu</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-amber-400 mb-1">⏰ Daily Task Reminder *</label>
+            <input id="reg-reminder" type="time" value="21:00" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-amber-400/45 font-mono text-xs font-bold text-slate-900 dark:text-amber-300" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-cyber w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-hud text-xs font-black tracking-wider shadow-lg">
+          ⚡ AWAKEN PLAYER & GENERATE EXACT TASKS
+        </button>
+      </form>
+
+      <!-- LOGIN FORM -->
+      <form id="portal-login-form" onsubmit="handleLoginAccount(event)" class="hidden space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Email *</label>
+          <input id="login-email" type="email" required placeholder="you@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Password *</label>
+          <input id="login-password" type="password" required placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+        </div>
+        <button type="submit" class="btn-cyber w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-hud text-xs font-black">
+          🔓 SYNC & ENTER HUD
+        </button>
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <p class="text-[10px] font-hud text-slate-400 mb-2">SAVED PLAYERS ON THIS DEVICE:</p>
+          <div id="saved-accounts-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: EDIT PROFILE & BIOMETRICS
+       ============================================================ -->
+  <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#090f20] border-t sm:border border-slate-200 dark:border-cyan-500/35 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-3 safe-pb">
+      <div class="flex items-center justify-between">
+        <h3 class="font-hud text-sm font-black text-slate-900 dark:text-white">✏️ EDIT PLAYER BIOMETRICS</h3>
+        <button onclick="closeEditProfileModal()" class="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <form onsubmit="handleSaveEditProfile(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Player Name</label>
+          <input id="edit-name" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Age</label>
+            <input id="edit-age" type="number" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Height (cm)</label>
+            <input id="edit-height" type="number" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Weight (kg)</label>
+            <input id="edit-weight" type="number" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 font-mono text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">2027 Primary Goal</label>
+          <input id="edit-goal" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-cyan-500/30 text-xs" />
+        </div>
+        <button type="submit" class="btn-cyber w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-hud text-xs font-black tracking-wider">
+          ⚡ SAVE & RECALIBRATE EXACT TASKS
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 3: SYNC KEY EXPORT / IMPORT
+       ============================================================ -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#090f20] border-t sm:border border-slate-200 dark:border-cyan-500/35 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-3 safe-pb">
+      <div class="flex items-center justify-between">
+        <h3 class="font-hud text-sm font-black text-slate-900 dark:text-white">🔑 2-SECOND DEVICE SYNC KEY</h3>
+        <button onclick="closeSyncModal()" class="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Copy your Sync Key on Mobile and paste it on Laptop (or vice versa) to transfer your exact progress instantly.</p>
+      <textarea id="sync-key-box" rows="3" placeholder="Your Sync Key will appear here..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-cyan-500/30 font-mono text-[11px]"></textarea>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportSyncKey()" class="btn-cyber py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 font-hud text-xs font-black text-emerald-700 dark:text-emerald-300">
+          📋 Copy My Key
+        </button>
+        <button onclick="importSyncKey()" class="btn-cyber py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-hud text-xs font-black">
+          📥 Restore Key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 4: SYSTEM SETTINGS & DEVICE PERMISSIONS HUB
+       ============================================================ -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-[#090f20] border-t sm:border border-slate-200 dark:border-cyan-500/35 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto safe-pb">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-hud text-[10px] font-bold tracking-widest text-cyan-400 uppercase">[SYSTEM CONFIGURATION]</span>
+          <h3 class="font-hud text-base font-black text-slate-900 dark:text-white">⚙️ SETTINGS & PERMISSIONS</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <!-- Device Permissions Status -->
+      <div class="space-y-2.5">
+        <p class="font-hud text-[10px] font-bold text-slate-400 uppercase">Device Permissions</p>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-cyan-500/20 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-900 dark:text-white">🔔 System Push Notifications</p>
+            <p id="perm-notif-status" class="text-[11px] font-mono text-amber-400">Status: Checking...</p>
+          </div>
+          <button onclick="requestSystemNotifications(true); refreshPermissionStatuses();" class="btn-cyber px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 font-hud text-[10px] font-black text-amber-300">
+            Allow
+          </button>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-cyan-500/20 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-900 dark:text-white">🎙️ AI Coach Microphone</p>
+            <p id="perm-mic-status" class="text-[11px] font-mono text-cyan-400">Voice Input Ready</p>
+          </div>
+          <button onclick="requestMicPermission()" class="btn-cyber px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-400/40 font-hud text-[10px] font-black text-violet-300">
+            Test Mic
+          </button>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-cyan-500/20 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-900 dark:text-white">🧬 Camera / Face Scanner</p>
+            <p class="text-[11px] font-mono text-emerald-400">Selfie & Gallery Upload Active</p>
+          </div>
+          <button onclick="closeSettingsModal(); switchMainTab('facescan');" class="btn-cyber px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 font-hud text-[10px] font-black text-cyan-300">
+            Open Scan
+          </button>
+        </div>
+      </div>
+
+      <!-- Reminder, Language & Audio Preferences -->
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <p class="font-hud text-[10px] font-bold text-slate-400 uppercase">System Preferences</p>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">⏰ Daily Incomplete Alert Time</span>
+          <input id="settings-reminder-time" type="time" onchange="saveReminderTime(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-amber-400/40 font-mono text-xs text-amber-400" />
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">🌐 Active Language</span>
+          <button onclick="toggleLanguage(); refreshPermissionStatuses();" class="btn-cyber px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-400/40 font-hud text-[10px] font-black text-violet-300">
+            <span id="settings-lang-btn">Roman Urdu</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">🔊 HUD Cyber Sound Effects</span>
+          <button onclick="toggleSoundFx(); refreshPermissionStatuses();" class="btn-cyber px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 font-hud text-[10px] font-black text-cyan-300">
+            <span id="settings-sound-btn">ON</span>
+          </button>
+        </div>
+      </div>
+
+      <button onclick="closeSettingsModal()" class="btn-cyber w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-hud text-xs font-black">
+        DONE
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN APPLICATION ENGINE + OPTIONAL FIREBASE CLOUD SYNC
+       ============================================================ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let cloudDb = null;
+    let cloudUser = null;
+    let unsubCloudDoc = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'glowup-system-2027';
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = JSON.parse(__firebase_config);
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        cloudDb = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+        if (cloudUser && typeof window.subscribeToCurrentEmail === 'function') {
+          window.subscribeToCurrentEmail();
+        }
+      } catch (err) {
+        // Offline / local fallback remains active seamlessly
+      }
+    }
+
+    window.pushStateToCloud = async function(playerObj) {
+      try {
+        if (!cloudDb || !cloudUser || !playerObj || !playerObj.email) return;
+        const safeEmailId = playerObj.email.toLowerCase().replace(/[^a-z0-9]/g, '_');
+        const ref = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'players', safeEmailId);
+        await setDoc(ref, { ...playerObj, updatedAt: Date.now() }, { merge: true });
+      } catch (e) {}
+    };
+
+    window.subscribeToCurrentEmail = function() {
+      try {
+        if (!cloudDb || !cloudUser || !window.state || !window.state.email) return;
+        if (unsubCloudDoc) unsubCloudDoc();
+        const safeEmailId = window.state.email.toLowerCase().replace(/[^a-z0-9]/g, '_');
+        const ref = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'players', safeEmailId);
+        unsubCloudDoc = onSnapshot(ref, (snap) => {
+          if (snap.exists()) {
+            const remoteData = snap.data();
+            if (remoteData && remoteData.updatedAt && (!window.state.updatedAt || remoteData.updatedAt > window.state.updatedAt)) {
+              window.state = { ...window.state, ...remoteData };
+              window.renderAll();
+            }
+          }
+        }, () => {});
+      } catch (e) {}
+    };
+
+    initCloudSync();
+  </script>
+
+  <script>
+    const apiKey = "";
+    const STORAGE_KEY = "glowup_2027_players_db_v4";
+    const ACTIVE_EMAIL_KEY = "glowup_2027_active_email_v4";
+    let soundEnabled = true;
+    let pendingFaceBase64 = null;
+
+    const STAT_META = [
+      { key: 'physique', label: 'PHYSIQUE & STRENGTH', icon: '💪', color: 'from-cyan-400 to-blue-500' },
+      { key: 'aesthetics', label: 'FACE & LOOKMAXING', icon: '✨', color: 'from-violet-400 to-fuchsia-500' },
+      { key: 'mindset', label: 'MINDSET & FOCUS', icon: '🧠', color: 'from-emerald-400 to-teal-500' },
+      { key: 'wealth', label: 'WEALTH & SKILL', icon: '💰', color: 'from-amber-400 to-orange-500' },
+      { key: 'charisma', label: 'CHARISMA & AURA', icon: '🔥', color: 'from-rose-400 to-pink-500' },
+      { key: 'discipline', label: 'IRON DISCIPLINE', icon: '⚡', color: 'from-sky-400 to-indigo-500' }
+    ];
+
+    const ACADEMY_MODULES = [
+      {
+        title: 'Phase 1: Hard Mewing & Tongue Posture',
+        tag: 'JAWLINE & MAXILLA',
+        reps: 'All-Day Suction Hold + 3×20 Chin Tucks',
+        desc: 'Keep the entire tongue (especially the posterior third) pressed flat against the roof of your mouth with molars lightly touching and lips sealed.'
+      },
+      {
+        title: 'Phase 2: Masseter & Jawline Sculpting',
+        tag: 'LOWER THIRD DEFINITION',
+        reps: '15 Mins Hard Gum / Resistance Chewing + 25 Neck Curls',
+        desc: 'Controlled bilateral chewing strengthens the masseter muscles while chin-tucks tighten submental skin under the jaw.'
+      },
+      {
+        title: 'Phase 3: Morning Lymphatic De-Bloating',
+        tag: 'SHARP CHEEKBONES',
+        reps: '3.2L Water + 60s Ice-Water Face Plunge + Gua Sha Sweep',
+        desc: 'Flush overnight facial water retention using cold exposure, high potassium intake, and upward lymphatic drainage strokes.'
+      },
+      {
+        title: 'Phase 4: Hunter-Eye & Brow Posture',
+        tag: 'UPPER THIRD INTENSITY',
+        reps: '3×15 Orbicularis Squint Holds + 8h Sleep',
+        desc: 'Relax forehead tension, engage subtle lower-eyelid focus, and eliminate screen-induced dark circles.'
+      }
+    ];
+
+    function playHudTone(freq = 520, dur = 0.08) {
+      if (!soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        const synth = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.005, decay: 0.06, sustain: 0, release: 0.05 } }).toDestination();
+        synth.triggerAttackRelease(freq, dur);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function computeBiometricQuests(p) {
+      const weight = Number(p.weight || 65);
+      const base = Number(p.baseline || 1.2);
+      const pushups = Math.max(12, Math.round((weight * 0.35) + (base * 1.5)));
+      const squats = Math.max(20, Math.round(pushups * 1.4));
+      const waterLiters = Math.max(2.5, Math.min(4.5, Number((weight * 0.042).toFixed(1))));
+      const chinTucks = Math.max(25, Math.round(25 + base * 2));
+      const skillMins = base < 25 ? 45 : 60;
+
+      return [
+        { id: 'q1', text: `Do ${pushups} Strict Push-Ups (3 sets) + ${squats} Bodyweight Squats`, stat: 'physique', done: false },
+        { id: 'q2', text: `Face Training: ${chinTucks} Chin-Tucks + 15m Hard Mewing + Cold Face Wash`, stat: 'aesthetics', done: false },
+        { id: 'q3', text: `Drink ${waterLiters}L Clean Water & Zero Refined Sugar Today`, stat: 'discipline', done: false },
+        { id: 'q4', text: `${skillMins} Mins Deep Focus on High-Income Skill (${p.incomeStage || 'Skill Building'})`, stat: 'wealth', done: false },
+        { id: 'q5', text: `20 Mins Upright Posture Walk + Eye-Contact Confidence Drill`, stat: 'charisma', done: false }
+      ];
+    }
+
+    function createDefaultPlayer(overrides = {}) {
+      const baseline = Math.min(99.9, Math.max(0.1, Number(overrides.baseline ?? 1.2)));
+      const player = {
+        email: (overrides.email || 'hunter@glowup2027.system').toLowerCase().trim(),
+        password: overrides.password || '123456',
+        name: overrides.name || 'SHADOW HUNTER',
+        baseline: baseline,
+        age: Number(overrides.age || 18),
+        height: Number(overrides.height || 175),
+        weight: Number(overrides.weight || 65),
+        goal: overrides.goal || 'Complete 90+ Glow-Up, Power & Money',
+        incomeStage: overrides.incomeStage || 'Student / Starting From Zero',
+        lang: overrides.lang || 'roman',
+        streak: 1,
+        reminderTime: overrides.reminderTime || '21:00',
+        avatar: '',
+        vaultBefore: '',
+        vaultAfter: '',
+        stats: {
+          physique: baseline,
+          aesthetics: baseline,
+          mindset: baseline,
+          wealth: baseline,
+          charisma: baseline,
+          discipline: baseline
+        },
+        quests: [],
+        chatHistory: [
+          {
+            role: 'ai',
+            text: overrides.lang === 'en'
+              ? 'System Awakened! I am your Personal AI Coach. Ask me anything about your jawline, workouts, diet, mindset, or making money.'
+              : 'System Awakened! Main tumhara Personal AI Coach hoon. Mujhse apne face shape, push-ups, diet, confidence ya paisa kamane ke baare mein kuch bhi pooch sakte ho!'
+          }
+        ],
+        updatedAt: Date.now()
+      };
+      player.quests = computeBiometricQuests(player);
+      return player;
+    }
+
+    function getPlayersDb() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePlayersDb(db) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {}
+    }
+
+    function loadInitialState() {
+      const db = getPlayersDb();
+      const activeEmail = localStorage.getItem(ACTIVE_EMAIL_KEY);
+      if (activeEmail && db[activeEmail]) return db[activeEmail];
+      const firstKey = Object.keys(db)[0];
+      if (firstKey) return db[firstKey];
+      const def = createDefaultPlayer();
+      db[def.email] = def;
+      savePlayersDb(db);
+      localStorage.setItem(ACTIVE_EMAIL_KEY, def.email);
+      return def;
+    }
+
+    window.state = loadInitialState();
+
+    function saveCurrentState() {
+      state.updatedAt = Date.now();
+      const db = getPlayersDb();
+      db[state.email] = state;
+      savePlayersDb(db);
+      localStorage.setItem(ACTIVE_EMAIL_KEY, state.email);
+      if (typeof window.pushStateToCloud === 'function') {
+        window.pushStateToCloud(state);
+      }
+    }
+
+    function getOverallScore() {
+      const s = state.stats || {};
+      const vals = STAT_META.map(m => Number(s[m.key] ?? state.baseline ?? 1.2));
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      return Math.min(100, Math.max(0.1, avg));
+    }
+
+    function getRankInfo(score) {
+      if (score >= 90) return { code: 'S-RANK', title: 'SHADOW MONARCH', next: 100.0 };
+      if (score >= 75) return { code: 'A-RANK', title: 'APEX ELITE', next: 90.0 };
+      if (score >= 55) return { code: 'B-RANK', title: 'VANGUARD HUNTER', next: 75.0 };
+      if (score >= 35) return { code: 'C-RANK', title: 'RISING STRIKER', next: 55.0 };
+      if (score >= 15) return { code: 'D-RANK', title: 'IRON INITIATE', next: 35.0 };
+      return { code: 'E-RANK', title: 'AWAKENED NOVICE', next: 15.0 };
+    }
+
+    function renderStatsGrid() {
+      const grid = document.getElementById('stats-grid');
+      if (!grid) return;
+      grid.innerHTML = STAT_META.map(m => {
+        const val = Number(state.stats[m.key] ?? state.baseline ?? 1.2);
+        const pct = Math.min(100, Math.max(2, val));
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-100/85 dark:bg-slate-950/90 border border-slate-200 dark:border-cyan-500/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-hud text-[11px] font-black text-slate-800 dark:text-slate-100">${m.icon} ${m.label}</span>
+              <span class="font-mono text-sm font-black text-cyan-600 dark:text-cyan-300">${val.toFixed(1)}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-900 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${m.color} transition-all duration-300" style="width: ${pct}%;"></div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-0.5">
+              <button onclick="adjustStat('${m.key}', -0.5)" class="btn-cyber w-9 h-8 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-sm font-black">−</button>
+              <button onclick="adjustStat('${m.key}', 0.5)" class="btn-cyber w-9 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/45 font-mono text-sm font-black text-cyan-700 dark:text-cyan-300">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuestsList() {
+      const list = document.getElementById('quests-list');
+      if (!list) return;
+      const doneCount = state.quests.filter(q => q.done).length;
+      document.getElementById('quest-completion-count').textContent = `${doneCount}/${state.quests.length}`;
+
+      list.innerHTML = state.quests.map((q, idx) => `
+        <div onclick="toggleQuest(${idx})" class="cursor-pointer p-3 rounded-2xl border transition-all flex items-start gap-3 ${
+          q.done
+            ? 'bg-emerald-500/10 border-emerald-400/40 opacity-80'
+            : 'bg-slate-100/85 dark:bg-slate-950/90 border-slate-200 dark:border-cyan-500/25 hover:border-cyan-400/50'
+        }">
+          <div class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center font-mono text-xs font-black shrink-0 ${
+            q.done ? 'bg-emerald-500 text-slate-950' : 'border border-cyan-400/50 text-transparent'
+          }">✓</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm font-bold leading-snug ${q.done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-slate-100'}">${q.text}</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-cyan-500/10 font-hud text-[9px] font-bold text-cyan-600 dark:text-cyan-300 uppercase">+0.4 ${q.stat}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAcademyModules() {
+      const grid = document.getElementById('academy-grid');
+      if (!grid) return;
+      grid.innerHTML = ACADEMY_MODULES.map(mod => `
+        <div class="p-4 rounded-2xl bg-slate-100/85 dark:bg-slate-950/90 border border-cyan-500/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 font-hud text-[9px] font-black text-amber-600 dark:text-amber-300">${mod.tag}</span>
+          </div>
+          <h4 class="font-hud text-xs sm:text-sm font-black text-slate-900 dark:text-white">${mod.title}</h4>
+          <p class="text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-300">⚡ ${mod.reps}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${mod.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCoachMessages() {
+      const box = document.getElementById('coach-messages');
+      if (!box) return;
+      box.innerHTML = (state.chatHistory || []).map((m, i) => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[86%] sm:max-w-[78%] p-3 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+            m.role === 'user'
+              ? 'bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-medium'
+              : 'bg-slate-100 dark:bg-slate-950 border border-cyan-500/25 text-slate-800 dark:text-slate-100'
+          }">
+            <p class="whitespace-pre-line">${m.text}</p>
+            ${m.role === 'ai' ? `<button onclick="speakCoachText(${i})" class="mt-1.5 text-[10px] font-hud font-bold text-cyan-500 hover:underline">🔊 Listen</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.renderAll = function() {
+      const overall = getOverallScore();
+      const rank = getRankInfo(overall);
+
+      document.getElementById('player-name-display').textContent = state.name;
+      document.getElementById('player-rank-pill').textContent = rank.code;
+      document.getElementById('rank-title-label').textContent = rank.title;
+      document.getElementById('baseline-label').textContent = `BASE: ${Number(state.baseline).toFixed(1)}`;
+      document.getElementById('next-rank-label').textContent = `NEXT: ${rank.next.toFixed(1)}`;
+      document.getElementById('player-focus-text').textContent = state.goal;
+      const incomeEl = document.getElementById('player-income-badge');
+      if (incomeEl) incomeEl.textContent = `💰 ${state.incomeStage || 'Student / Starting From Zero'}`;
+      document.getElementById('player-bio-metrics').textContent = `Age: ${state.age} • Ht: ${state.height}cm • Wt: ${state.weight}kg`;
+      document.getElementById('overall-score-display').textContent = overall.toFixed(1);
+      document.getElementById('player-email-label').textContent = state.email;
+      document.getElementById('daily-reminder-time').value = state.reminderTime || '21:00';
+      document.getElementById('overall-progress-bar').style.width = `${Math.min(100, Math.max(3, overall))}%`;
+
+      const langText = state.lang === 'en' ? 'English' : 'Roman Urdu';
+      document.getElementById('desk-lang-label').textContent = langText;
+      document.getElementById('mob-lang-pill').textContent = state.lang === 'en' ? 'EN' : 'UR';
+      document.getElementById('mob-header-sub').textContent = `${overall.toFixed(1)} • ${rank.code}`;
+
+      // Avatar rendering
+      const avatarImg = document.getElementById('player-avatar-img');
+      const avatarFallback = document.getElementById('player-avatar-fallback');
+      if (state.avatar) {
+        avatarImg.src = state.avatar;
+        avatarImg.classList.remove('hidden');
+        avatarFallback.classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        avatarFallback.classList.remove('hidden');
+        avatarFallback.textContent = (state.name || 'SH').slice(0, 2).toUpperCase();
+      }
+
+      // Vault photos
+      if (state.vaultBefore) document.getElementById('vault-before-img').src = state.vaultBefore;
+      if (state.vaultAfter) document.getElementById('vault-after-img').src = state.vaultAfter;
+
+      renderStatsGrid();
+      renderQuestsList();
+      renderAcademyModules();
+      renderCoachMessages();
+    };
+
+    window.adjustStat = function(key, delta) {
+      playHudTone(delta > 0 ? 640 : 360, 0.07);
+      const current = Number(state.stats[key] ?? state.baseline ?? 1.2);
+      state.stats[key] = Math.min(100, Math.max(0.1, Number((current + delta).toFixed(1))));
+      saveCurrentState();
+      renderAll();
+    };
+
+    window.toggleQuest = function(idx) {
+      const q = state.quests[idx];
+      if (!q) return;
+      q.done = !q.done;
+      playHudTone(q.done ? 780 : 400, 0.09);
+      const statKey = q.stat || 'discipline';
+      const cur = Number(state.stats[statKey] ?? state.baseline ?? 1.2);
+      state.stats[statKey] = Math.min(100, Math.max(0.1, Number((cur + (q.done ? 0.4 : -0.4)).toFixed(1))));
+      saveCurrentState();
+      renderAll();
+    };
+
+    window.recalibrateExactQuests = function() {
+      playHudTone(680, 0.1);
+      state.quests = computeBiometricQuests(state);
+      saveCurrentState();
+      renderAll();
+      showToast('⚡ Exact reps recalibrated from your Age, Weight & Rating!');
+    };
+
+    window.handleAddCustomQuest = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('custom-quest-input');
+      const stat = document.getElementById('custom-quest-stat').value;
+      const text = input.value.trim();
+      if (!text) return;
+      state.quests.push({ id: 'q_' + Date.now(), text, stat, done: false });
+      input.value = '';
+      playHudTone(720, 0.08);
+      saveCurrentState();
+      renderAll();
+    };
+
+    window.switchMainTab = function(tab) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.dtab-btn').forEach(btn => {
+        btn.className = 'dtab-btn flex-1 py-2.5 px-3 rounded-xl font-hud text-xs font-black transition-all text-slate-600 dark:text-slate-300 hover:bg-cyan-500/10';
+      });
+      const activeD = document.getElementById('dtab-' + tab);
+      if (activeD) {
+        activeD.className = 'dtab-btn flex-1 py-2.5 px-3 rounded-xl font-hud text-xs font-black transition-all bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow';
+      }
+
+      document.querySelectorAll('.mtab-btn').forEach(btn => {
+        btn.className = 'mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-slate-400';
+      });
+      const activeM = document.getElementById('mtab-' + tab);
+      if (activeM) {
+        activeM.className = 'mtab-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-cyan-400 bg-cyan-500/15';
+      }
+      playHudTone(560, 0.05);
+    };
+
+    window.toggleMobileDrawer = function() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    };
+
+    window.toggleLanguage = function() {
+      state.lang = state.lang === 'roman' ? 'en' : 'roman';
+      saveCurrentState();
+      renderAll();
+      showToast(state.lang === 'en' ? '🌐 Language switched to English' : '🌐 Zuban Roman Urdu kar di gayi hai');
+    };
+
+    window.toggleTheme = function() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      document.getElementById('desk-theme-icon').textContent = isDark ? '☀️' : '🌙';
+      const mobLbl = document.getElementById('mob-theme-label');
+      if (mobLbl) mobLbl.textContent = isDark ? 'DARK HUD' : 'LIGHT MODE';
+    };
+
+    window.toggleSoundFx = function() {
+      soundEnabled = !soundEnabled;
+      showToast(soundEnabled ? '🔊 HUD Sound FX ON' : '🔇 HUD Sound FX OFF');
+    };
+
+    // Avatar & Vault Image Compression
+    function compressSquareImage(file, size, cb) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          cb(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.handleAvatarUpload = function(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressSquareImage(file, 256, (dataUrl) => {
+        state.avatar = dataUrl;
+        saveCurrentState();
+        renderAll();
+        showToast('📸 Player ID Photo Updated!');
+      });
+    };
+
+    window.handleVaultUpload = function(e, slot) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressSquareImage(file, 512, (dataUrl) => {
+        if (slot === 'before') state.vaultBefore = dataUrl;
+        else state.vaultAfter = dataUrl;
+        saveCurrentState();
+        renderAll();
+        showToast(`📸 ${slot === 'before' ? 'Day 1' : 'Current'} Transformation Photo Saved!`);
+      });
+    };
+
+    window.updateVaultSlider = function(val) {
+      document.getElementById('vault-before-clip').style.width = `${val}%`;
+      document.getElementById('vault-divider').style.left = `${val}%`;
+    };
+
+    // AI Face Scanner
+    window.handleFaceScanSelect = function(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressSquareImage(file, 512, (dataUrl) => {
+        pendingFaceBase64 = dataUrl.split(',')[1];
+        const prev = document.getElementById('facescan-preview');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+        document.getElementById('facescan-placeholder').classList.add('hidden');
+      });
+    };
+
+    window.runAiFaceScan = async function() {
+      const reportEl = document.getElementById('facescan-report-content');
+      if (!pendingFaceBase64) {
+        showToast('⚠️ Pehle apni front selfie select karein!');
+        return;
+      }
+      const btn = document.getElementById('facescan-run-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ SCANNING BIOMETRICS...';
+      reportEl.innerHTML = '<p class="font-mono text-cyan-400 animate-pulse">Analyzing facial thirds, jawline sharpness, skin clarity & symmetry...</p>';
+
+      const langInstruction = state.lang === 'en' ? 'Respond in crisp English.' : 'Respond in natural Roman Urdu.';
+      const prompt = `Analyze this user's selfie for a fitness & lookmaxing app. Give: 1) Face Shape & Jawline assessment, 2) Skin & De-bloating notes, 3) 3 specific daily face exercises with exact reps. ${langInstruction}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: 'image/jpeg', data: pendingFaceBase64 } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Jawline & Symmetry Scan Complete: Focus on 25 Chin-Tucks, 15m Hard Mewing, and 3L water daily.';
+        reportEl.innerHTML = `<div class="whitespace-pre-line">${text}</div>`;
+
+        state.quests.unshift({
+          id: 'face_' + Date.now(),
+          text: 'Face Scan Protocol: 30 Jaw Chin-Tucks + 15m Hard Mewing + Cold De-Bloat',
+          stat: 'aesthetics',
+          done: false
+        });
+        saveCurrentState();
+        renderAll();
+        showToast('🧬 Face Scan Complete! Custom Lookmax Quest added.');
+      } catch (err) {
+        reportEl.innerHTML = `<p class="text-amber-300">Offline Biometric Protocol Generated: Do 30 Chin-Tucks, 15 mins Hard Mewing, and 60s Morning Ice Plunge for sharper jawline definition.</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ ANALYZE FACE & GENERATE TASKS';
+      }
+    };
+
+    // Personal AI Coach Chat
+    async function fetchGeminiWithBackoff(url, payload, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } catch (err) {
+          if (attempt === maxRetries - 1) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    function buildSmartCoachFallback(userText) {
+      const q = userText.toLowerCase();
+      const isEn = state.lang === 'en';
+      const score = getOverallScore().toFixed(1);
+      const pushups = Math.max(12, Math.round((Number(state.weight || 65) * 0.35) + (Number(state.baseline || 1.2) * 1.5)));
+
+      if (q.includes('jaw') || q.includes('face') || q.includes('look') || q.includes('mewing') || q.includes('skin')) {
+        return isEn
+          ? `Listen ${state.name}, to sharpen your jawline and facial structure:\n1) Keep full tongue suction on the roof of your mouth (Hard Mewing) all day.\n2) Do 3 sets of 20 Chin-Tucks every morning.\n3) Drink ${Math.max(2.5, (state.weight * 0.042).toFixed(1))}L water + 60s cold water face plunge to flush facial bloating.`
+          : `Suno ${state.name}, apna face shape aur jawline sharp karne ke liye yeh 3 cheezein aaj se pakki kar lo:\n1) Poori zuban ko taalu (roof of mouth) se chipka kar rakho (Hard Mewing).\n2) Roz subah 3 sets × 20 Chin-Tucks karo taake double-chin tight ho.\n3) Din mein ${Math.max(2.5, (state.weight * 0.042).toFixed(1))}L pani piyo aur subah 60 second thande pani se face wash karo taake facial bloating khatam ho.`;
+      }
+      if (q.includes('workout') || q.includes('push') || q.includes('body') || q.includes('diet') || q.includes('weight')) {
+        return isEn
+          ? `For your stats (${state.age} yrs, ${state.weight}kg, Rating ${score}):\n• Do ${pushups} strict push-ups (3 sets) + ${Math.round(pushups * 1.4)} squats today.\n• Eat high-protein meals (eggs, chicken, lentils) and cut all sugary drinks.`
+          : `Tumhari age (${state.age}) aur weight (${state.weight}kg) ke hisaab se aaj ka exact plan:\n• ${pushups} strict push-ups (3 sets) aur ${Math.round(pushups * 1.4)} squats lagao.\n• Meetha aur cold drinks bilkul band karo, aur har meal mein protein (anday, chicken, daal) shamil karo.`;
+      }
+      if (q.includes('money') || q.includes('paisa') || q.includes('skill') || q.includes('earn') || q.includes('income')) {
+        return isEn
+          ? `You are currently at "${state.incomeStage}". Dedicate 60 distraction-free minutes today to mastering one high-income digital skill (AI tools, video editing, coding, or sales) and build 1 real portfolio sample.`
+          : `Tum abhi "${state.incomeStage}" stage par ho. Aaj phone side par rakh kar 60 minute ek high-income skill (AI automation, video editing, coding ya freelance sales) seekhne aur apna portfolio banane par lagao—isi se 2027 tak real paisa banega.`;
+      }
+      return isEn
+        ? `I'm right here with you, ${state.name}! Your current rating is ${score}/100 and your goal is "${state.goal}". Tell me specifically—do you want help with your face/jawline, workout reps, mindset, or making money today?`
+        : `Main bilkul tumhare sath hoon ${state.name}! Tumhari abhi rating ${score}/100 hai aur goal "${state.goal}" hai. Batao aaj kis cheez par baat karni hai—face shape/jawline, workout reps, confidence, ya paisa kamana?`;
+    }
+
+    window.sendQuickCoachPrompt = function(text) {
+      document.getElementById('coach-input').value = text;
+      handleCoachSubmit(new Event('submit'));
+    };
+
+    window.handleCoachSubmit = async function(e) {
+      e.preventDefault();
+      const input = document.getElementById('coach-input');
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      state.chatHistory.push({ role: 'user', text: userText });
+      input.value = '';
+
+      // Show live typing placeholder
+      state.chatHistory.push({ role: 'ai', text: '⚡ Thinking...', typing: true });
+      renderCoachMessages();
+
+      const btn = document.getElementById('coach-send-btn');
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      const sysPrompt = `You are the user's loyal, intelligent, friendly personal AI mentor and Glow-Up Coach (like Gemini talking directly to a close friend).
+Player Profile: Name=${state.name}, Age=${state.age}, Height=${state.height}cm, Weight=${state.weight}kg, Rating=${getOverallScore().toFixed(1)}/100, Goal=${state.goal}, IncomeStage=${state.incomeStage}.
+Language Rule: ${state.lang === 'en' ? 'Reply in natural, conversational English.' : 'Reply in natural, conversational Roman Urdu (just like a smart Pakistani/Indian mentor talking to a friend).'}
+Always respond directly to what the user just asked with empathy, real practical advice, and exact numbers/steps when relevant.`;
+
+      // Build multi-turn conversation history so AI remembers previous messages
+      const recentTurns = state.chatHistory
+        .filter(m => !m.typing && m.text)
+        .slice(-10)
+        .map(m => ({
+          role: m.role === 'user' ? 'user' : 'model',
+          parts: [{ text: m.text }]
+        }));
+
+      try {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const data = await fetchGeminiWithBackoff(apiUrl, {
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          contents: recentTurns
+        });
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        state.chatHistory = state.chatHistory.filter(m => !m.typing);
+        state.chatHistory.push({
+          role: 'ai',
+          text: reply && reply.trim() ? reply.trim() : buildSmartCoachFallback(userText)
+        });
+      } catch (err) {
+        state.chatHistory = state.chatHistory.filter(m => !m.typing);
+        state.chatHistory.push({
+          role: 'ai',
+          text: buildSmartCoachFallback(userText)
+        });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SEND';
+        saveCurrentState();
+        renderCoachMessages();
+      }
+    };
+
+    window.clearCoachChat = function() {
+      state.chatHistory = [];
+      saveCurrentState();
+      renderCoachMessages();
+    };
+
+    window.speakCoachText = function(idx) {
+      const msg = state.chatHistory[idx];
+      if (!msg || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(msg.text);
+      utter.rate = 1.02;
+      window.speechSynthesis.speak(utter);
+    };
+
+    window.startVoiceInput = function() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('🎙️ Voice input is not supported in this browser.');
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = state.lang === 'en' ? 'en-US' : 'ur-PK';
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || '';
+        document.getElementById('coach-input').value = transcript;
+      };
+      rec.start();
+      showToast('🎙️ Listening... Speak now');
+    };
+
+    // Notifications & Reminders
+    window.requestSystemNotifications = async function(showFeedback = false) {
+      if (!('Notification' in window)) {
+        if (showFeedback) showToast('🔔 In-App System Alert Banner Armed!');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        if (showFeedback) {
+          new Notification('2027 Glow-Up System Armed ⚡', {
+            body: `Daily incomplete task warnings active at ${state.reminderTime || '21:00'}.`
+          });
+          showToast('🔔 System Push Notifications Enabled!');
+        }
+      } else if (showFeedback) {
+        showToast('⚠️ Allow notifications in browser site settings.');
+      }
+    };
+
+    window.saveReminderTime = function(val) {
+      state.reminderTime = val || '21:00';
+      saveCurrentState();
+      renderAll();
+      showToast(`⏰ Daily reminder set for ${state.reminderTime}`);
+    };
+
+    window.checkIncompleteAndNotify = function(manual = false) {
+      const incomplete = state.quests.filter(q => !q.done);
+      if (incomplete.length === 0) {
+        if (manual) showToast('🔥 All daily quests complete! Zero warnings.');
+        return;
+      }
+      const msg = state.lang === 'en'
+        ? `⚠️ WARNING: ${incomplete.length} daily quests still incomplete! Finish your reps before midnight.`
+        : `⚠️ SYSTEM WARNING: Tumhare ${incomplete.length} tasks abhi baqi hain! Sone se pehle complete karo.`;
+      playHudTone(320, 0.2);
+      showToast(msg);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('⚠️ 2027 SYSTEM WARNING', { body: msg });
+      }
+    };
+
+    // Account Portal Modals
+    window.openAccountPortal = function(mode = 'register') {
+      document.getElementById('account-portal-modal').classList.remove('hidden');
+      switchPortalMode(mode);
+      renderSavedAccountsList();
+    };
+
+    window.closeAccountPortal = function() {
+      document.getElementById('account-portal-modal').classList.add('hidden');
+    };
+
+    window.switchPortalMode = function(mode) {
+      const regForm = document.getElementById('portal-register-form');
+      const logForm = document.getElementById('portal-login-form');
+      const tabReg = document.getElementById('portal-tab-register');
+      const tabLog = document.getElementById('portal-tab-login');
+      if (mode === 'register') {
+        regForm.classList.remove('hidden');
+        logForm.classList.add('hidden');
+        tabReg.className = 'py-2 rounded-xl font-hud text-xs font-black bg-gradient-to-r from-cyan-500 to-violet-600 text-white';
+        tabLog.className = 'py-2 rounded-xl font-hud text-xs font-black text-slate-500';
+      } else {
+        regForm.classList.add('hidden');
+        logForm.classList.remove('hidden');
+        tabLog.className = 'py-2 rounded-xl font-hud text-xs font-black bg-gradient-to-r from-cyan-500 to-violet-600 text-white';
+        tabReg.className = 'py-2 rounded-xl font-hud text-xs font-black text-slate-500';
+      }
+    };
+
+    function renderSavedAccountsList() {
+      const container = document.getElementById('saved-accounts-list');
+      if (!container) return;
+      const db = getPlayersDb();
+      const players = Object.values(db);
+      container.innerHTML = players.map(p => `
+        <button type="button" onclick="quickSwitchPlayer('${p.email}')" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-cyan-500/25 flex items-center justify-between text-left hover:border-cyan-400">
+          <div>
+            <p class="font-hud text-xs font-bold text-slate-900 dark:text-white">${p.name}</p>
+            <p class="text-[10px] font-mono text-slate-500">${p.email}</p>
+          </div>
+          <span class="font-mono text-xs font-black text-cyan-400">BASE ${Number(p.baseline).toFixed(1)}</span>
+        </button>
+      `).join('');
+    }
+
+    window.quickSwitchPlayer = function(email) {
+      const db = getPlayersDb();
+      if (db[email]) {
+        state = db[email];
+        saveCurrentState();
+        if (typeof window.subscribeToCurrentEmail === 'function') window.subscribeToCurrentEmail();
+        renderAll();
+        closeAccountPortal();
+        showToast(`⚡ Switched to ${state.name}`);
+      }
+    };
+
+    window.handleRegisterAccount = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const baseline = parseFloat(document.getElementById('reg-baseline').value) || 1.2;
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+      const age = parseInt(document.getElementById('reg-age').value, 10) || 18;
+      const height = parseInt(document.getElementById('reg-height').value, 10) || 175;
+      const weight = parseInt(document.getElementById('reg-weight').value, 10) || 65;
+      const lang = document.getElementById('reg-lang').value;
+      const goal = document.getElementById('reg-goal').value;
+      const incomeStage = document.getElementById('reg-income').value;
+      const reminderTime = document.getElementById('reg-reminder').value || '21:00';
+
+      state = createDefaultPlayer({ email, password, name, baseline, age, height, weight, lang, goal, incomeStage, reminderTime });
+      saveCurrentState();
+      if (typeof window.subscribeToCurrentEmail === 'function') window.subscribeToCurrentEmail();
+      renderAll();
+      closeAccountPortal();
+      playHudTone(820, 0.14);
+      showToast(`⚡ Welcome ${name}! Exact biometric tasks generated.`);
+    };
+
+    window.handleLoginAccount = function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const db = getPlayersDb();
+      if (db[email]) {
+        state = db[email];
+      } else {
+        state = createDefaultPlayer({ email, password, name: email.split('@')[0].toUpperCase() });
+      }
+      saveCurrentState();
+      if (typeof window.subscribeToCurrentEmail === 'function') window.subscribeToCurrentEmail();
+      renderAll();
+      closeAccountPortal();
+      showToast(`🔓 Synced & Entered HUD as ${state.name}`);
+    };
+
+    // Edit Profile Modal
+    window.openEditProfileModal = function() {
+      document.getElementById('edit-name').value = state.name;
+      document.getElementById('edit-age').value = state.age;
+      document.getElementById('edit-height').value = state.height;
+      document.getElementById('edit-weight').value = state.weight;
+      document.getElementById('edit-goal').value = state.goal;
+      document.getElementById('edit-profile-modal').classList.remove('hidden');
+    };
+
+    window.closeEditProfileModal = function() {
+      document.getElementById('edit-profile-modal').classList.add('hidden');
+    };
+
+    window.handleSaveEditProfile = function(e) {
+      e.preventDefault();
+      state.name = document.getElementById('edit-name').value.trim() || state.name;
+      state.age = parseInt(document.getElementById('edit-age').value, 10) || state.age;
+      state.height = parseInt(document.getElementById('edit-height').value, 10) || state.height;
+      state.weight = parseInt(document.getElementById('edit-weight').value, 10) || state.weight;
+      state.goal = document.getElementById('edit-goal').value.trim() || state.goal;
+      state.quests = computeBiometricQuests(state);
+      saveCurrentState();
+      renderAll();
+      closeEditProfileModal();
+      showToast('✅ Biometrics updated & exact tasks recalibrated!');
+    };
+
+    // Sync Key Modal
+    window.openSyncModal = function() {
+      const slim = { ...state, avatar: '', vaultBefore: '', vaultAfter: '' };
+      document.getElementById('sync-key-box').value = btoa(unescape(encodeURIComponent(JSON.stringify(slim))));
+      document.getElementById('sync-modal').classList.remove('hidden');
+    };
+
+    window.closeSyncModal = function() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    };
+
+    window.exportSyncKey = function() {
+      const box = document.getElementById('sync-key-box');
+      box.select();
+      document.execCommand('copy');
+      showToast('📋 Sync Key copied to clipboard!');
+    };
+
+    window.importSyncKey = function() {
+      try {
+        const raw = document.getElementById('sync-key-box').value.trim();
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (parsed && parsed.email && parsed.stats) {
+          state = { ...state, ...parsed };
+          saveCurrentState();
+          renderAll();
+          closeSyncModal();
+          showToast(`✅ Restored ${state.name} (${getOverallScore().toFixed(1)})!`);
+        }
+      } catch (e) {
+        showToast('⚠️ Invalid Sync Key format.');
+      }
+    };
+
+    // Settings Modal
+    window.openSettingsModal = function() {
+      const modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('hidden');
+      refreshPermissionStatuses();
+    };
+
+    window.closeSettingsModal = function() {
+      const modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    window.refreshPermissionStatuses = function() {
+      const notifEl = document.getElementById('perm-notif-status');
+      if (notifEl) {
+        if (!('Notification' in window)) {
+          notifEl.textContent = 'Status: In-App Banner Active';
+        } else {
+          notifEl.textContent = `Status: ${Notification.permission.toUpperCase()}`;
+        }
+      }
+      const remInput = document.getElementById('settings-reminder-time');
+      if (remInput && state) remInput.value = state.reminderTime || '21:00';
+      const langBtn = document.getElementById('settings-lang-btn');
+      if (langBtn && state) langBtn.textContent = state.lang === 'en' ? 'English' : 'Roman Urdu';
+      const soundBtn = document.getElementById('settings-sound-btn');
+      if (soundBtn) soundBtn.textContent = soundEnabled ? 'ON' : 'OFF';
+    };
+
+    window.requestMicPermission = async function() {
+      const micEl = document.getElementById('perm-mic-status');
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+          if (micEl) micEl.textContent = 'Status: GRANTED (Ready)';
+          showToast('🎙️ Microphone permission granted!');
+        }
+      } catch (e) {
+        if (micEl) micEl.textContent = 'Status: Blocked / Unavailable';
+        showToast('Microphone permission blocked in browser settings.');
+      }
+    };
+
+    // Daily Reminder Clock Check
+    setInterval(() => {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const todayTag = now.toDateString();
+      if (hhmm === (state.reminderTime || '21:00') && window._lastNotifiedDay !== todayTag) {
+        window._lastNotifiedDay = todayTag;
+        checkIncompleteAndNotify(false);
+      }
+    }, 30000);
+
+    // ============================================================
+    // DYNAMIC PWA MANIFEST, PNG APP ICON GENERATOR & INSTALL PROMPT
+    // ============================================================
+    let deferredInstallPrompt = null;
+
+    function setupDynamicPwaManifest() {
+      try {
+        // Generate crisp 512x512 PNG icon via Canvas for full Android/iOS/Desktop PWA compatibility
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#050814');
+        grad.addColorStop(1, '#111836');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 110);
+        ctx.fill();
+
+        const ringGrad = ctx.createLinearGradient(0, 0, 512, 512);
+        ringGrad.addColorStop(0, '#22d3ee');
+        ringGrad.addColorStop(1, '#8b5cf6');
+        ctx.strokeStyle = ringGrad;
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.roundRect(22, 22, 468, 468, 96);
+        ctx.stroke();
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '900 205px Orbitron, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('27', 256, 250);
+
+        ctx.fillStyle = '#a78bfa';
+        ctx.font = '700 42px Orbitron, Arial, sans-serif';
+        ctx.fillText('MONARCH', 256, 390);
+
+        const pngIconUrl = c.toDataURL('image/png');
+        const appleIcon = document.getElementById('apple-touch-icon');
+        if (appleIcon) appleIcon.href = pngIconUrl;
+
+        const manifestObj = {
+          id: './index.html',
+          name: '2027 Glow-Up & Power System',
+          short_name: 'Glow-Up 27',
+          description: 'Shadow Monarch HUD, AI Face Scanner, Lookmaxing & Personal AI Coach',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#050814',
+          theme_color: '#050814',
+          icons: [
+            { src: pngIconUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: pngIconUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }
+          ]
+        };
+
+        const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestDataUrl;
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.triggerPwaInstall = async function() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('📲 App installed on your device!');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        showToast('📲 Browser Menu (⋮ ya Share) khol kar "Add to Home Screen / Install App" par tap karein!');
+      }
+    };
+
+    setupDynamicPwaManifest();
+
+    // Boot HUD immediately
+    renderAll();
+  </script>
 </body>
 </html>
